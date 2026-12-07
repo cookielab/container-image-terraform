@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM cookielab/slim:12.10 AS build
+FROM cookielab/slim:13.8 AS build
 
 RUN apt update && apt install -y wget zip
 
@@ -37,7 +37,7 @@ ARG GITLAB_TERRAFORM
 RUN wget -q -O /usr/local/bin/gitlab-terraform https://gitlab.com/gitlab-org/terraform-images/-/raw/v${GITLAB_TERRAFORM}/src/bin/gitlab-terraform.sh
 RUN chmod +x /usr/local/bin/gitlab-terraform
 
-FROM cookielab/slim:12.10
+FROM cookielab/slim:13.8
 
 RUN apt update && apt install -y openssl wget curl zip python3 tzdata jq git idn2 \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
